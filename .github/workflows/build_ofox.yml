@@ -84,6 +84,8 @@ jobs:
           export OF_NO_RELOAD_AFTER_DECRYPTION=1
           export OF_USE_GREEN_LED=0
           export OF_NO_VIBRATION=1
+      export OF_SCREEN_TIMEOUT=0
+      export OF_DISABLE_EXTRA_ABOUT_PAGE=1
           echo "=== VENDOR CHECK ==="
           ls -la vendor/ 2>/dev/null || true
           find vendor -maxdepth 3 -name "common.mk" 2>/dev/null || true
