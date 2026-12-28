@@ -73,10 +73,27 @@ jobs:
         working-directory: workspace
         run: |
           set +u
+          set +e
           export ALLOW_MISSING_DEPENDENCIES=true
           export FOX_BUILD_DEVICE="$DEVICE_NAME"
+          export FOX_VANILLA_BUILD=1
+          export OF_FORCE_PREBUILT_KERNEL=1
+          export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
+          echo "=== VENDOR CHECK ==="
+          ls -la vendor/ 2>/dev/null || true
+          find vendor -maxdepth 3 -name "common.mk" 2>/dev/null || true
           source build/envsetup.sh
-          lunch twrp_${DEVICE_NAME}-eng
+          lunch "twrp_${DEVICE_NAME}-eng"
+          RC=$?
+          echo "lunch twrp exit code: $RC"
+          if [ "$RC" -ne 0 ]; then
+            echo "=== Trying fox_ target ==="
+            lunch "fox_${DEVICE_NAME}-eng"
+            RC=$?
+            echo "lunch fox exit code: $RC"
+          fi
+          set -e
+          test "$RC" -eq 0
           mka recoveryimage -j"$(nproc --all)"
 
       - name: Archive recovery
