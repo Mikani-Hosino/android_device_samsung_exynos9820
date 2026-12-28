@@ -85,9 +85,10 @@ TARGET_USES_MKE2FS := true
 # TWRP specific build flags
 TW_DEVICE_VERSION := ExtremeXT_v4_GoRhanHee
 TW_THEME := portrait_hdpi
-TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
-TW_MAX_BRIGHTNESS := 25500
-TW_DEFAULT_BRIGHTNESS := 12800
+# TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
+# TW_MAX_BRIGHTNESS := 25500
+# TW_DEFAULT_BRIGHTNESS := 12800
+TW_NO_HAPTICS := true
 TW_NO_REBOOT_BOOTLOADER := true
 TW_HAS_DOWNLOAD_MODE := true
 TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
