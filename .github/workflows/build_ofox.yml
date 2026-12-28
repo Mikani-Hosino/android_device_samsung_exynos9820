@@ -79,11 +79,11 @@ jobs:
           export FOX_VANILLA_BUILD=1
           export OF_FORCE_PREBUILT_KERNEL=1
           export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
-      export OF_NO_MIUI_PATCH_WARNING=1
-      export OF_PATCH_AVB20=0
-      export OF_NO_RELOAD_AFTER_DECRYPTION=1
-      export OF_USE_GREEN_LED=0
-      export OF_NO_VIBRATION=1
+          export OF_NO_MIUI_PATCH_WARNING=1
+          export OF_PATCH_AVB20=0
+          export OF_NO_RELOAD_AFTER_DECRYPTION=1
+          export OF_USE_GREEN_LED=0
+          export OF_NO_VIBRATION=1
           echo "=== VENDOR CHECK ==="
           ls -la vendor/ 2>/dev/null || true
           find vendor -maxdepth 3 -name "common.mk" 2>/dev/null || true
