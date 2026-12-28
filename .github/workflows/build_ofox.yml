@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [beyond0lte, beyond1lte, beyond2lte, beyondx, d1, d1xks, d2s, d2x, d2xks]
+target: [beyondx]
     env:
       DEVICE_PATH: device/samsung/exynos9820
       DEVICE_NAME: ${{ matrix.target }}
